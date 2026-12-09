@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aapke liye</title>
+<meta name="claude:search" content="A multi-screen animated message page. Each screen has its own scene and colours, such as sky, storm, falling hearts and a rainbow, and a button moves to the next screen. Works on phones.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;700&display=swap">
+<style>
+  :root{color-scheme:only light}
+  *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;background:#111;font-family:Nunito,system-ui,sans-serif;overflow:hidden}
+  .s{display:none;position:absolute;inset:0;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(24px + env(safe-area-inset-top)) 26px 110px;overflow:hidden;animation:enter .7s ease}
+  .s.active{display:flex}
+  @keyframes enter{from{opacity:0;transform:scale(1.06)}}
+  h1{font-family:Caveat,cursive;font-size:clamp(3rem,15vw,4.6rem);line-height:1;margin-bottom:1rem;position:relative;z-index:2}
+  p{font-size:1.25rem;line-height:1.65;max-width:24rem;margin-bottom:.9rem;position:relative;z-index:2}
+  .t{opacity:0;transform:translateY(12px);animation:up .8s ease forwards;animation-delay:var(--d,.3s)}
+  @keyframes up{to{opacity:1;transform:none}}
+  .gif{width:120px;height:120px;object-fit:cover;border-radius:16px;margin:.6rem 0;position:relative;z-index:2}
+
+  /* screen 1: sunny sky */
+  #s1{background:linear-gradient(#9fd3fb,#fdebd3);color:#1f2b45}
+  .sun{position:absolute;top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#ffcf6b,rgba(255,207,107,.2) 55%,transparent 70%);animation:pulse 4s ease-in-out infinite}
+  .cl{position:absolute;left:-200px;width:140px;height:46px;border-radius:46px;background:#fff;opacity:.9;animation:drift linear infinite}
+  .cl::before,.cl::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .cl::before{width:64px;height:64px;top:-30px;left:20px}.cl::after{width:50px;height:50px;top:-20px;left:70px}
+  @keyframes drift{to{left:110vw}}
+  @keyframes pulse{50%{transform:scale(1.15)}}
+  .wave{display:inline-block;animation:wave 1.6s ease-in-out infinite;transform-origin:70% 70%}
+  @keyframes wave{20%{transform:rotate(18deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(14deg)}80%{transform:rotate(0)}}
+
+
+  /* screen 2: heart tree gif */
+  #sH{background:#542f80;color:#fff;justify-content:flex-start;padding-top:calc(min(100vw,62vh) + 6px)}
+  #sH p{font-size:1.15rem}
+  .heart{position:absolute;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);width:min(100vw,62vh);height:auto;display:block;
+    -webkit-mask-image:radial-gradient(closest-side,#000 94%,transparent 100%);mask-image:radial-gradient(closest-side,#000 94%,transparent 100%)}
+  .tw .rest{visibility:hidden}
+  .caret{display:none;width:2px;height:1em;background:#fff;vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+  .tw.cur .caret{display:inline-block}
+  @keyframes blink{50%{opacity:0}}
+  .btnin{animation:btnin .6s ease}
+  @keyframes btnin{from{opacity:0;transform:translateY(10px)}}
+
+  /* storm then clear */
+  #s2{background:linear-gradient(#1b2036,#3a4666);color:#eef2ff}
+  .drop{position:absolute;top:-30px;width:2px;height:22px;background:rgba(190,215,255,.7);animation:rain linear infinite}
+  @keyframes rain{to{transform:translateY(115vh)}}
+  .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash 6s infinite;z-index:1;pointer-events:none}
+  @keyframes flash{0%,6%,12%,100%{opacity:0}7%{opacity:.7}9%{opacity:.1}10%{opacity:.5}}
+  .shake{display:inline-block;animation:shake .5s infinite}
+  @keyframes shake{25%{transform:translateX(-3px) rotate(-2deg)}75%{transform:translateX(3px) rotate(2deg)}}
+
+  #s3{background:#6a0a1c;color:#fff}
+  .bgfull{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .veil{position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 50% 50%,rgba(20,0,6,.62),rgba(20,0,6,.25) 75%)}
+  #s3 h1,#s3 p{text-shadow:0 2px 14px rgba(0,0,0,.65)}
+
+  /* screen 4: chat */
+  #s4{background:#0b141a;color:#e9edef}
+  .chat{width:100%;max-width:24rem;display:flex;flex-direction:column;gap:10px;text-align:left;position:relative;z-index:2}
+  .b{max-width:82%;padding:10px 14px;border-radius:14px;font-size:1.1rem;line-height:1.4;opacity:0;transform:scale(.6);transform-origin:left bottom;animation:pop .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--d)}
+  .b.me{align-self:flex-end;background:#005c4b;transform-origin:right bottom}
+  .b.you{align-self:flex-start;background:#202c33}
+  @keyframes pop{to{opacity:1;transform:none}}
+  .typing{align-self:flex-start;background:#202c33;padding:12px 16px;border-radius:14px;display:flex;gap:5px;opacity:0;animation:pop .3s forwards,gone .1s forwards;animation-delay:.2s,2.2s}
+  @keyframes gone{to{opacity:0;height:0;padding:0;margin:-10px}}
+  .typing i{width:8px;height:8px;border-radius:50%;background:#8696a0;animation:bounce 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes bounce{50%{transform:translateY(-6px)}}
+
+  /* screen 5: confetti */
+  #s5{background:linear-gradient(#ff9a5a,#ff5e87);color:#fff}
+  .cf{position:absolute;top:-20px;width:10px;height:14px;animation:conf linear infinite}
+  @keyframes conf{to{transform:translate3d(var(--x),110vh,0) rotate(720deg)}}
+  .flex{display:inline-block;animation:flex 1.2s ease-in-out infinite}
+  @keyframes flex{50%{transform:scale(1.35) rotate(-8deg)}}
+
+  /* screen 6: rainbow */
+  #s6{background:linear-gradient(#bfe3ff,#fff1d6);color:#1f2b45}
+  .rbw{position:relative;width:min(88vw,340px);margin-bottom:1rem;z-index:2}
+  .rbw svg{display:block;width:100%;overflow:visible}
+  .arc{fill:none;stroke-width:9;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s cubic-bezier(.4,0,.2,1) forwards}
+  .soft{filter:blur(7px);opacity:.55}
+  .crisp{filter:blur(.8px);opacity:.88;animation:shimmer 5s ease-in-out 3s infinite}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes shimmer{50%{opacity:.7}}
+  .pf{position:absolute;bottom:-10px;width:90px;height:34px;border-radius:34px;background:#fff;opacity:0;animation:fadein 1.2s ease 2.2s forwards}
+  .pf::before,.pf::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .pf::before{width:44px;height:44px;top:-22px;left:10px}.pf::after{width:34px;height:34px;top:-14px;left:44px}
+  .pf.l{left:-28px}.pf.r{right:-28px;transform:scaleX(-1)}
+  @keyframes fadein{to{opacity:.95}}
+  .sp{position:absolute;font-size:1.1rem;opacity:0;animation:spark 2.6s ease-in-out infinite;animation-delay:var(--d)}
+  @keyframes spark{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+  .sunrise{position:absolute;top:-120px;left:50%;width:360px;height:360px;margin-left:-180px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,226,140,.9),rgba(255,226,140,.2) 50%,transparent 70%);
+    opacity:0;animation:fadein 2.5s ease .2s forwards}
+
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 20px calc(22px + env(safe-area-inset-bottom))}
+  .btns{display:flex;gap:12px}
+  button{font:700 1.05rem Nunito,sans-serif;color:#fff;background:rgba(20,22,40,.7);border:0;border-radius:999px;padding:.8rem 1.6rem;cursor:pointer}
+  button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  button[hidden]{display:none}
+  @media (prefers-reduced-motion:reduce){.s,.t,.b,.drop,.cl,.ring,.cf,.flash{animation:none!important;opacity:1;transform:none}.drop,.cf,.flash,.ring{display:none}.arc{animation:none!important;stroke-dashoffset:0}.pf,.sunrise{animation:none;opacity:.9}.sp{display:none}}
+</style>
+</head>
+<body>
+
+<section class="s active" id="s1">
+  <div class="sun"></div>
+  <div class="cl" style="top:14%;animation-duration:40s"></div>
+  <div class="cl" style="top:62%;animation-duration:55s;animation-delay:-20s;opacity:.6"></div>
+  <h1 class="t" style="--d:.2s">Oye bacha <span class="wave">👋</span></h1>
+  <p class="t" style="--d:.9s">Ek chhoti si baat hai aapke liye.</p>
+  <p class="t" style="--d:1.5s">Bas 1 minute lagega, phir wapas apne kaam pe.</p>
+</section>
+
+<section class="s" id="sH">
+  <img class="heart" id="heartImg" alt="">
+  <h1 class="tw" data-text="Aapke liye"></h1>
+  <p class="tw" data-text="Is ped ka har patta ek dil hai. Waise hi hamare dil mein aapke liye bahut saari jagah hai."></p>
+  <p class="tw" data-text="Jitni bhi tension ho, wo jagah kabhi khaali nahi hoti ❤️"></p>
+</section>
+
+<section class="s" id="s2">
+  <div class="flash"></div>
+  <h1 class="t" style="--d:.2s">Toofan <span class="shake">⛈️</span></h1>
+  <p class="t" style="--d:1s">Kabhi kabhi dimaag khud hi toofan bana leta hai.</p>
+  <p class="t" style="--d:2s"><b>Soch mat karo, tension mat lo.</b> Toofan guzar jaata hai, hamesha.</p>
+</section>
+
+<section class="s" id="s3">
+  <img class="bgfull" alt="" src="heart-tunnel.gif">
+  <div class="veil"></div>
+  <h1 class="t" style="--d:.3s">Hum yahin hain</h1>
+  <p class="t" style="--d:1.1s">Kahin nahi gaye, aur hamesha rahenge.</p>
+  <p class="t" style="--d:1.9s">Din ke 2 baje ho ya raat ke 2, signal hamesha full hai 📡</p>
+</section>
+
+<section class="s" id="s4">
+  <h1 class="t" style="--d:.1s">Bol do 💬</h1>
+  <div class="chat">
+    <div class="b you" style="--d:.4s">Yaar kuch dimaag mein chal raha hai...</div>
+    <div class="typing"><i></i><i></i><i></i></div>
+    <div class="b me" style="--d:2.4s">Bolo, hum sun rahe hain.</div>
+    <div class="b me" style="--d:3.4s">Lambi baat, chhoti baat, bekaar baat. Sab chalega.</div>
+    <div class="b me" style="--d:4.6s">Samjhenge. Gyan nahi denge, pakka 🤞</div>
+  </div>
+</section>
+
+<section class="s" id="s5">
+  <h1 class="t" style="--d:.2s">Suno na <span class="flex">❤️</span></h1>
+  <p class="t" style="--d:1s"><b>Aap jaise ho, hamare liye bahut ho.</b></p>
+  <p class="t" style="--d:1.9s">Kisi se compare karne ki zaroorat nahi. Aap apne aap mein poore ho.</p>
+  <p class="t" style="--d:2.8s">Aap hamare liye bahut khaas ho, aur ye baat kabhi badalne wali nahi hai ❤️</p>
+  <p class="t" style="--d:3.8s">Aur jo cheez abhi bhaari lag rahi hai, usse bhi nipat lenge. Saath mein.</p>
+</section>
+
+<section class="s" id="s6">
+  <div class="sunrise"></div>
+  <div class="rbw">
+    <svg viewBox="0 0 300 156" aria-hidden="true">
+      <g class="soft">
+        <path class="arc" pathLength="1" d="M20 150A130 130 0 0 1 280 150" stroke="#ff5a5a"/>
+        <path class="arc" pathLength="1" d="M30 150A120 120 0 0 1 270 150" stroke="#ff9d4d" style="animation-delay:.12s"/>
+        <path class="arc" pathLength="1" d="M40 150A110 110 0 0 1 260 150" stroke="#ffe14d" style="animation-delay:.24s"/>
+        <path class="arc" pathLength="1" d="M50 150A100 100 0 0 1 250 150" stroke="#5fd97a" style="animation-delay:.36s"/>
+        <path class="arc" pathLength="1" d="M60 150A90 90 0 0 1 240 150" stroke="#4aa8ff" style="animation-delay:.48s"/>
+        <path class="arc" pathLength="1" d="M70 150A80 80 0 0 1 230 150" stroke="#9a6bff" style="animation-delay:.6s"/>
+      </g>
+      <g class="crisp">
+        <path class="arc" pathLength="1" d="M20 150A130 130 0 0 1 280 150" stroke="#ff5a5a"/>
+        <path class="arc" pathLength="1" d="M30 150A120 120 0 0 1 270 150" stroke="#ff9d4d" style="animation-delay:.12s"/>
+        <path class="arc" pathLength="1" d="M40 150A110 110 0 0 1 260 150" stroke="#ffe14d" style="animation-delay:.24s"/>
+        <path class="arc" pathLength="1" d="M50 150A100 100 0 0 1 250 150" stroke="#5fd97a" style="animation-delay:.36s"/>
+        <path class="arc" pathLength="1" d="M60 150A90 90 0 0 1 240 150" stroke="#4aa8ff" style="animation-delay:.48s"/>
+        <path class="arc" pathLength="1" d="M70 150A80 80 0 0 1 230 150" stroke="#9a6bff" style="animation-delay:.6s"/>
+      </g>
+    </svg>
+    <div class="pf l"></div><div class="pf r"></div>
+    <span class="sp" style="--d:2.4s;left:6%;top:30%">✨</span>
+    <span class="sp" style="--d:3s;right:8%;top:22%">✨</span>
+    <span class="sp" style="--d:3.6s;left:46%;top:-4%">✨</span>
+    <span class="sp" style="--d:4.2s;right:22%;top:48%">✨</span>
+  </div>
+  <h1 class="t" style="--d:1.2s">Toofan ke baad</h1>
+  <p class="t" style="--d:1.8s">Hamesha dhoop aati hai. Jab mann kare, bas bol dena 🤝</p>
+  <p class="t" style="--d:2.6s">- Aapka yaar</p>
+</section>
+
+<nav>
+  <div class="btns">
+    <button id="next" type="button">Aage →</button>
+    <button id="again" type="button" hidden>Phir se ↺</button>
+  </div>
+</nav>
+
+<script>
+  var S=document.querySelectorAll('.s'),n=S.length,i=0;
+  var next=document.getElementById('next'),again=document.getElementById('again');
+  
+  // rain on screen 2
+  var s2=document.getElementById('s2');
+  for(var r=0;r<45;r++){var d=document.createElement('span');d.className='drop';
+    d.style.cssText='left:'+Math.random()*100+'%;animation-duration:'+(.6+Math.random()*.6)+'s;animation-delay:'+(-Math.random()*1.2)+'s';s2.appendChild(d)}
+  // confetti on screen 5
+  var s5=document.getElementById('s5'),cols=['#fff','#ffe66b','#6bf0c8','#a98bff','#6bb5ff'];
+  for(var c=0;c<40;c++){var f=document.createElement('span');f.className='cf';
+    f.style.cssText='left:'+Math.random()*100+'%;background:'+cols[c%5]+';--x:'+(Math.random()*160-80)+'px;animation-duration:'+(3+Math.random()*3)+'s;animation-delay:'+(-Math.random()*5)+'s';s5.appendChild(f)}
+
+  var GIF="heart-tree.gif"; /* dil wale ped ka GIF */
+  var heartImg=document.getElementById('heartImg'),timer=null;
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function waitFor(sec){
+    var m=0;
+    Array.prototype.forEach.call(sec.querySelectorAll('.t,.b'),function(e){
+      var d=parseFloat(e.style.getPropertyValue('--d'))||0;if(d>m)m=d;
+    });
+    return m+0.8+1; /* last text shows up, then 1 second more */
+  }
+  var typer=null,startT=null;
+  function typeIn(sec){
+    var els=[].slice.call(sec.querySelectorAll('.tw')),parts=els.map(function(e){return Array.from(e.dataset.text)});
+    els.forEach(function(e){
+      e.innerHTML='<span class="a"></span><span class="caret"></span><span class="rest"></span>';
+      e.children[2].textContent=e.dataset.text;e.classList.remove('cur');
+    });
+    if(calm){els.forEach(function(e){e.children[0].textContent=e.dataset.text;e.children[2].textContent=''});return 0}
+    var STEP=40,PAUSE=400,START=3300,total=START,li=0,ci=0,hold=0;
+    parts.forEach(function(q){total+=q.length*STEP+PAUSE});
+    startT=setTimeout(function(){
+      typer=setInterval(function(){
+        if(hold>0){hold--;return}
+        var e=els[li];e.classList.add('cur');ci++;
+        e.children[0].textContent=parts[li].slice(0,ci).join('');
+        e.children[2].textContent=parts[li].slice(ci).join('');
+        if(ci>=parts[li].length){
+          e.classList.remove('cur');li++;ci=0;hold=Math.round(PAUSE/STEP);
+          if(li>=els.length)clearInterval(typer);
+        }
+      },STEP);
+    },START);
+    return (total-PAUSE)/1000+1; /* typing done, then 1 more second */
+  }
+  function go(to){
+    clearTimeout(timer);clearTimeout(startT);clearInterval(typer);
+    S[i].classList.remove('active');i=to;S[i].classList.add('active');
+    next.hidden=true;again.hidden=true;
+    var wait,last=i===n-1;
+    if(S[i].id==='sH'){heartImg.src='';void heartImg.offsetWidth;heartImg.src=GIF;wait=typeIn(S[i])}
+    else wait=calm?0:waitFor(S[i]);
+    timer=setTimeout(function(){
+      var b=last?again:next;b.hidden=false;
+      b.classList.remove('btnin');void b.offsetWidth;b.classList.add('btnin');
+    },wait*1000);
+  }
+  next.onclick=function(){if(i<n-1)go(i+1)};
+  again.onclick=function(){go(0)};
+  go(0);
+</script>
+</body>
+</html>
